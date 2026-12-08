@@ -40,7 +40,7 @@ This package is available on PyPI. You can install it with pip:
 Usage
 *****
 
-``minumum_dependencies`` can be used as a command line tool or as a library.
+``minimum_dependencies`` can be used as a command line tool or as a library.
 
 CLI
 ---
@@ -50,7 +50,7 @@ The manpage for the CLI tool is below:
 .. code-block:: bash
 
     $ minimum_dependencies --help
-    usage: minimum_deps [-h] [--filename FILENAME] [--extras [EXTRAS ...]] package
+    usage: minimum_dependencies [-h] [--filename FILENAME] [--extras [EXTRAS ...]] package
 
     Generate the minimum requirements for a package based on the lower pins of its dependencies.
 

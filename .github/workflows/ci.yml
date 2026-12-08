@@ -19,56 +19,54 @@ concurrency:
 
 jobs:
   core:
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    permissions:
+      contents: read
+      id-token: write  # for uploading coverage to Codecov with OIDC
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
       envs: |
-        - linux: py39-cov
-        - linux: py310-cov
         - linux: py311-cov
         - linux: py312-cov
-      coverage: codecov
+        - linux: py313-cov
+        - linux: py314-cov
+        - linux: py315-cov
+      coverage: codecov-oidc
 
   test:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
       envs: |
-        - macos: py311
-        - windows: py311
+        - macos: py315
+        - windows: py315
 
   dev:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
-      default_python: "3.9"
+      default_python: "3.15"
       envs: |
-        - linux: py39-devdeps
-        - linux: py310-devdeps
-        - linux: py311-devdeps
-        - linux: py312-devdeps
+        - linux: py315-devdeps
 
   oldest:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
-      default_python: "3.9"
+      default_python: "3.11"
       envs: |
-        - linux: py39-minimum_dependencies
-        - linux: py310-minimum_dependencies
         - linux: py311-minimum_dependencies
-        - linux: py312-minimum_dependencies
 
   package:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/publish_pure_python.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/publish_pure_python.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       upload_to_pypi: false
       upload_to_anaconda: false
