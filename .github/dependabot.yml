@@ -6,6 +6,8 @@ updates:
       actions:                                                             
         patterns:                                                          
           - "*"
-    directory: "/"
+    directory: ".github/workflows"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
