@@ -19,7 +19,10 @@ concurrency:
 
 jobs:
   core:
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    permissions:
+      contents: read
+      id-token: write  # for uploading coverage to Codecov with OIDC
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
@@ -29,11 +32,11 @@ jobs:
         - linux: py313-cov
         - linux: py314-cov
         - linux: py315-cov
-      coverage: codecov
+      coverage: codecov-oidc
 
   test:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
@@ -43,7 +46,7 @@ jobs:
 
   dev:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
@@ -53,7 +56,7 @@ jobs:
 
   oldest:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/tox.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       submodules: false
       # Any env name which does not start with `pyXY` will use this Python version.
@@ -63,7 +66,7 @@ jobs:
 
   package:
     needs: [core]
-    uses: OpenAstronomy/github-actions-workflows/.github/workflows/publish_pure_python.yml@v3
+    uses: OpenAstronomy/github-actions-workflows/.github/workflows/publish_pure_python.yml@1285b95e32c783cfa40eb2ffbd6ca4cd023fb884  # v3.2.2
     with:
       upload_to_pypi: false
       upload_to_anaconda: false
